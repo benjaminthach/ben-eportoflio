@@ -4,10 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Modular Electric Bus System — Benjamin Thach</title>
-
-<meta name="description" content="APSC 169 Sustainable Engineering Design — Modular Electric Bus System by Benjamin Thach, Team F8, 2026.">
+<meta name="description" content="APSC 169 Sustainable Engineering Design — Modular Electric Bus System, Team F8, 2026.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,932 +13,905 @@
 
 <style>
 
-  :root {
-    --bg: #F7F5F0;
-    --surface: #FFFFFF;
-    --surface-alt: #EFECE6;
-    --ink: #18181B;
-    --ink-soft: #3F3F46;
-    --ink-muted: #71717A;
-    --line: #DCD7CD;
-    --line-strong: #18181B;
-    --accent: #0F766E;
-    --accent-tint: #E6F4F1;
-    --red: #B91C1C;
-    --amber: #A16207;
-  }
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-alt: #EFECE6;
+  --ink: #18181B;
+  --ink-soft: #3F3F46;
+  --ink-muted: #71717A;
+  --line: #DCD7CD;
+  --line-strong: #18181B;
+  --accent: #0F766E;
+  --accent-tint: #E6F4F1;
+  --red: #B91C1C;
+  --amber: #A16207;
+}
 
-  body.dark {
-    --bg: #111215;
-    --surface: #181A1F;
-    --surface-alt: #21242B;
-    --ink: #F4F4F5;
-    --ink-soft: #D4D4D8;
-    --ink-muted: #A1A1AA;
-    --line: #2E323B;
-    --line-strong: #F4F4F5;
-    --accent: #2DD4BF;
-    --accent-tint: #132E2C;
-    --red: #FCA5A5;
-    --amber: #FCD34D;
-  }
+body.dark {
+  --bg: #111215;
+  --surface: #181A1F;
+  --surface-alt: #21242B;
+  --ink: #F4F4F5;
+  --ink-soft: #D4D4D8;
+  --ink-muted: #A1A1AA;
+  --line: #2E323B;
+  --line-strong: #F4F4F5;
+  --accent: #2DD4BF;
+  --accent-tint: #132E2C;
+  --red: #FCA5A5;
+  --amber: #FCD34D;
+}
 
-  * {
-    box-sizing: border-box;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 30px;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    padding-bottom: 110px;
-    transition: background 0.3s, color 0.3s;
-  }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 110px;
+  transition: background 0.3s, color 0.3s;
+}
 
-  /* ARCHITECTURAL FRAME */
+/* ARCHITECTURAL FRAME */
 
-  .frame-guides {
-    position: fixed;
-    inset: 0;
-    max-width: 1180px;
-    margin: auto;
-    border-left: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-    pointer-events: none;
-    opacity: 0.55;
-    z-index: 0;
-  }
+.frame-guides {
+  position: fixed;
+  inset: 0;
+  max-width: 1180px;
+  margin: auto;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 0;
+}
 
-  .container {
-    position: relative;
-    max-width: 1180px;
-    padding: 0 32px;
-    margin: auto;
-  }
+.container {
+  position: relative;
+  max-width: 1180px;
+  padding: 0 32px;
+  margin: auto;
+}
 
-  /* SCROLL PROGRESS */
+/* SCROLL PROGRESS */
 
-  .progress-track {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    z-index: 100;
-    pointer-events: none;
-  }
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
+}
 
-  #progress-bar {
-    width: 0%;
-    height: 100%;
-    background: var(--accent);
-  }
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+}
 
-  /* TOP MASTHEAD */
+/* TOP HEADER */
 
-  .masthead {
-    max-width: 1180px;
-    margin: auto;
-    padding: 22px 32px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    position: relative;
-  }
+.masthead {
+  max-width: 1180px;
+  margin: auto;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+}
 
-  .mast-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--ink);
-    letter-spacing: -0.03em;
-    text-decoration: none;
-  }
+.mast-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
 
-  .mast-square {
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
+.mast-square {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
 
-  .mast-meta {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--ink-muted);
-    font-size: 12px;
-  }
+.mast-meta {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
 
-  /* FLOATING NAVIGATION */
+/* FLOATING NAVIGATION */
 
-  .dock {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    border-radius: 999px;
-    background: var(--surface);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.14);
-  }
+.dock {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+}
 
-  .dock a {
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--ink-muted);
-    padding: 8px 15px;
-    border-radius: 999px;
-    white-space: nowrap;
-    transition: background 0.2s, color 0.2s;
-  }
+.dock a {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink-muted);
+  padding: 8px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
 
-  .dock a:hover {
-    background: var(--surface-alt);
-    color: var(--ink);
-  }
+.dock a:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
 
-  .dock a.active {
-    background: var(--ink);
-    color: var(--bg);
-  }
+.dock a.active {
+  background: var(--ink);
+  color: var(--bg);
+}
 
-  .dock-sep {
-    width: 1px;
-    height: 18px;
-    background: var(--line);
-  }
+.dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
 
-  .dock-theme {
-    border: 0;
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
+.dock-theme {
+  border: 0;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
 
-  .dock-theme:hover {
-    background: var(--surface-alt);
-  }
+.dock-theme:hover {
+  background: var(--surface-alt);
+}
 
-  /* SCROLL REVEAL */
+/* SCROLL ANIMATIONS */
 
-  .js .anim {
+.js .anim {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22,1,0.36,1),
+    transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+
+.js .anim.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PROJECT HEADER */
+
+.bp-header {
+  padding: 60px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bp-tag {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.bp-h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0 0 18px;
+}
+
+.bp-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.project-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+/* IMAGE FRAMES */
+
+figure {
+  margin: 0;
+}
+
+.figure-frame {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 24px 0;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.figure-frame:hover {
+  box-shadow: 6px 6px 0 var(--line);
+  border-color: var(--accent);
+}
+
+.figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 700px;
+  object-fit: contain;
+  background: #FFFFFF;
+  cursor: zoom-in;
+}
+
+.figure-caption {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+/* SPECIFICATIONS */
+
+.spec-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  margin-top: 28px;
+}
+
+.spec-cell {
+  padding: 24px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.spec-cell:last-child {
+  border-right: 0;
+}
+
+.spec-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.spec-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+
+/* PROJECT CONTENTS */
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contents a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  padding: 9px 12px;
+  transition: 0.2s;
+}
+
+.contents a:hover {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* CONTENT SECTIONS */
+
+.section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-split {
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  gap: 40px;
+}
+
+.sec-h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 24px;
+}
+
+.subheading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 32px 0 12px;
+}
+
+.prose p,
+.section > p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+
+.question {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding: 16px 24px;
+  margin: 26px 0;
+  background: var(--accent-tint);
+}
+
+/* OUR CONCEPT */
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.mode-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform 0.25s;
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+}
+
+.mode-card h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+
+.mode-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* WEIGHTED DECISION MATRIX */
+
+.matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 24px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 780px;
+  font-size: 13px;
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 16px 12px;
+  text-align: center;
+}
+
+th {
+  background: var(--surface-alt);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+  min-width: 180px;
+}
+
+th:last-child,
+td:last-child {
+  border-right: 0;
+}
+
+tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+.selected-column {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.total-row {
+  font-weight: 700;
+  background: var(--surface-alt);
+}
+
+.matrix-note {
+  font-size: 12px !important;
+  color: var(--ink-muted) !important;
+  margin: 14px 0 0 !important;
+  line-height: 1.6;
+}
+
+/* RESULT CARDS */
+
+.result-card {
+  border: 1px solid var(--accent);
+  background: var(--accent-tint);
+  padding: 26px;
+  margin: 28px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.result-value {
+  color: var(--accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+
+.result-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.result-card p {
+  color: var(--ink-soft);
+  line-height: 1.65;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* INTERACTIVE GEOGEBRA TESTING */
+
+.test-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0 18px;
+}
+
+.test-tab {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 18px 12px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.test-tab small {
+  display: block;
+  margin-top: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.test-tab:hover {
+  border-color: var(--accent);
+}
+
+.test-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.test-panel {
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.js .test-panel {
+  display: none;
+}
+
+.js .test-panel.active {
+  display: block;
+  animation: panel-in 0.4s ease;
+}
+
+@keyframes panel-in {
+  from {
     opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22,1,0.36,1),
-      transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    transform: translateY(8px);
   }
-
-  .js .anim.in {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
+}
 
-  /* PROJECT HEADER */
+.test-panel img {
+  width: 100%;
+  display: block;
+  height: auto;
+  cursor: zoom-in;
+}
 
-  .bp-header {
-    padding: 60px 0 48px;
+.test-result {
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--surface-alt);
+  border-left: 3px solid currentColor;
+}
+
+.test-result strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+}
+
+.test-result p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.failed {
+  color: var(--red);
+}
+
+.caution {
+  color: var(--amber);
+}
+
+.passed {
+  color: var(--accent);
+}
+
+/* COUPLING MECHANISM */
+
+.mechanism-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.mechanism-step {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.step-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.mechanism-step h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+.mechanism-step p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* MY ROLES */
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.role-box {
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.role-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.role-box h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 12px 0;
+}
+
+.role-box p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* VIDEO */
+
+.video-frame {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  border: 0;
+}
+
+.button-link {
+  display: inline-flex;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.button-link:hover {
+  background: var(--accent);
+  color: var(--surface);
+  transform: translateY(-2px);
+}
+
+.next-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.next-page h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  margin: 0;
+}
+
+/* FULLSCREEN IMAGE VIEWER */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.92);
+  padding: 50px 24px;
+}
+
+.lightbox.open {
+  display: flex;
+  animation: panel-in 0.2s ease;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+  background: white;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: white;
+  border-radius: 50%;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 820px) {
+
+  .sec-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .spec-table {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spec-cell:nth-child(2) {
+    border-right: 0;
+  }
+
+  .spec-cell:nth-child(-n+2) {
     border-bottom: 1px solid var(--line);
   }
 
-  .bp-tag {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-    text-transform: uppercase;
+  .mechanism-steps {
+    grid-template-columns: 1fr;
   }
 
-  .bp-h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(36px, 6vw, 68px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-    margin: 0 0 18px;
+}
+
+@media (max-width: 640px) {
+
+  .container,
+  .masthead {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
-  .bp-sub {
-    font-size: clamp(16px, 2vw, 20px);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0 0 16px;
+  .mast-meta {
+    display: none;
   }
 
-  .project-meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-bottom: 32px;
-    line-height: 1.7;
+  .section {
+    padding: 44px 0;
   }
 
-  /* FIGURES AND IMAGE FRAMES */
+  .bp-header {
+    padding-top: 40px;
+  }
 
-  figure {
-    margin: 0;
+  .mode-grid,
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .figure-frame {
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    margin: 24px 0;
-    transition: box-shadow 0.25s, border-color 0.25s;
-  }
-
-  .figure-frame:hover {
-    box-shadow: 6px 6px 0 var(--line);
-    border-color: var(--accent);
-  }
-
-  .figure-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 700px;
-    object-fit: contain;
-    background: #FFFFFF;
-    cursor: zoom-in;
-  }
-
-  .figure-caption {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    line-height: 1.7;
-    color: var(--ink-muted);
-  }
-
-  .bus-labels {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr;
-    gap: 16px;
-    margin: 14px 0 0;
-  }
-
-  .bus-labels span {
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
-    text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-muted);
-  }
-
-  /* TECHNICAL SPECIFICATIONS */
-
-  .spec-table {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    margin-top: 28px;
-  }
-
-  .spec-cell {
-    padding: 24px 20px;
-    border-right: 1px solid var(--line);
-  }
-
-  .spec-cell:last-child {
-    border-right: 0;
-  }
-
-  .spec-lbl {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    margin-top: 10px;
-  }
-
-  .spec-val {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(26px, 3.2vw, 38px);
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: -0.03em;
-  }
-
-  /* PROJECT CONTENTS */
-
-  .contents {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .contents a {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-soft);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    text-decoration: none;
-    padding: 9px 12px;
-    transition: 0.2s;
-  }
-
-  .contents a:hover {
-    background: var(--accent-tint);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* CONTENT SECTIONS */
-
-  .section {
-    padding: 64px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .sec-split {
-    display: grid;
-    grid-template-columns: 0.35fr 0.65fr;
-    gap: 40px;
-  }
-
-  .sec-h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    margin: 0 0 24px;
-  }
-
-  .subheading {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 24px;
-    letter-spacing: -0.02em;
-    margin: 32px 0 12px;
-  }
-
-  .prose p,
-  .section > p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--ink-soft);
-    margin: 0 0 18px;
-  }
-
-  .question {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 600;
-    color: var(--accent);
-    border-left: 3px solid var(--accent);
-    padding: 16px 24px;
-    margin: 26px 0;
-    background: var(--accent-tint);
-  }
-
-  /* OUR CONCEPT */
-
-  .mode-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 24px;
-  }
-
-  .mode-card {
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform 0.25s;
-  }
-
-  .mode-card:hover {
-    transform: translateY(-4px);
-  }
-
-  .mode-card h3 {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--accent);
-    margin: 0 0 12px;
-  }
-
-  .mode-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-  }
-
-  /* WEIGHTED DECISION MATRIX */
-
-  .matrix-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    margin-top: 24px;
-  }
-
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 780px;
-    font-size: 13px;
-  }
-
-  th, td {
-    border-bottom: 1px solid var(--line);
-    border-right: 1px solid var(--line);
-    padding: 16px 12px;
-    text-align: center;
-  }
-
-  th {
-    background: var(--surface-alt);
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  th:first-child,
-  td:first-child {
-    text-align: left;
-    min-width: 180px;
-  }
-
-  th:last-child,
-  td:last-child {
-    border-right: 0;
-  }
-
-  tbody tr:hover {
-    background: var(--surface-alt);
-  }
-
-  .selected-column {
-    background: var(--accent-tint);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .total-row {
-    font-weight: 700;
-    background: var(--surface-alt);
-  }
-
-  .matrix-note {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin: 14px 0 0;
-    line-height: 1.6;
-  }
-
-  /* RESULT CALLOUT */
-
-  .result-card {
-    border: 1px solid var(--accent);
-    background: var(--accent-tint);
-    padding: 26px;
-    margin: 28px 0 0;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .result-value {
-    color: var(--accent);
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 700;
-    white-space: nowrap;
-    letter-spacing: -0.04em;
-  }
-
-  .result-card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    margin: 0 0 8px;
-  }
-
-  .result-card p {
-    color: var(--ink-soft);
-    line-height: 1.65;
-    font-size: 14px;
-    margin: 0;
-  }
-
-  /* PROTOTYPE TESTING TABS */
-
-  .test-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 24px 0 18px;
+    padding: 10px;
   }
 
   .test-tab {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    padding: 18px 12px;
-    cursor: pointer;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    transition: 0.2s;
-  }
-
-  .test-tab small {
-    display: block;
-    margin-top: 7px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
-  }
-
-  .test-tab:hover {
-    border-color: var(--accent);
-  }
-
-  .test-tab.active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    font-size: 17px;
+    padding: 14px 6px;
   }
 
   .test-panel {
-    background: var(--surface);
-    padding: 20px;
-    border: 1px solid var(--line);
-    margin-bottom: 18px;
+    padding: 10px;
   }
 
-  .js .test-panel {
-    display: none;
+  .dock {
+    padding: 6px;
+    gap: 1px;
+    max-width: calc(100vw - 12px);
   }
 
-  .js .test-panel.active {
-    display: block;
-    animation: panel-in 0.4s ease;
+  .dock a {
+    font-size: 11px;
+    padding: 8px 10px;
   }
 
-  @keyframes panel-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .dock-theme {
+    width: 28px;
+    height: 28px;
   }
 
-  .test-panel img {
-    width: 100%;
-    display: block;
-    height: auto;
-    cursor: zoom-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
   }
 
-  .test-result {
-    margin-top: 18px;
-    padding: 18px;
-    background: var(--surface-alt);
-    border-left: 3px solid currentColor;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .test-result strong {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
+  .js .anim {
+    opacity: 1;
+    transform: none;
   }
 
-  .test-result p {
-    color: var(--ink-soft);
-    font-size: 14px;
-    margin: 8px 0 0;
-    line-height: 1.6;
-  }
-
-  .failed {
-    color: var(--red);
-  }
-
-  .caution {
-    color: var(--amber);
-  }
-
-  .passed {
-    color: var(--accent);
-  }
-
-  /* COUPLING MECHANISM */
-
-  .mechanism-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 24px;
-  }
-
-  .mechanism-step {
-    padding: 22px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .step-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-
-  .mechanism-step h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 19px;
-    margin: 0 0 10px;
-  }
-
-  .mechanism-step p {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  /* OUTCOME AND ROLES */
-
-  .role-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 30px;
-  }
-
-  .role-box {
-    padding: 26px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform 0.25s, box-shadow 0.25s;
-  }
-
-  .role-box:hover {
-    transform: translateY(-4px);
-    box-shadow: 6px 6px 0 var(--line);
-  }
-
-  .role-box h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    line-height: 1.3;
-    margin: 12px 0;
-  }
-
-  .role-box p {
-    color: var(--ink-soft);
-    font-size: 15px;
-    line-height: 1.75;
-    margin: 0;
-  }
-
-  /* VIDEO PRESENTATION */
-
-  .video-frame {
-    aspect-ratio: 16 / 9;
-    position: relative;
-    background: var(--surface-alt);
-    border: 1px solid var(--line);
-    margin-top: 24px;
-    overflow: hidden;
-  }
-
-  .video-frame iframe {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
-    border: 0;
-  }
-
-  .button-link {
-    display: inline-flex;
-    background: var(--ink);
-    color: var(--bg);
-    padding: 14px 22px;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: transform 0.2s, background 0.2s;
-  }
-
-  .button-link:hover {
-    background: var(--accent);
-    color: var(--surface);
-    transform: translateY(-2px);
-  }
-
-  /* NEXT PAGE */
-
-  .next-page {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
-    padding: 40px 0;
-  }
-
-  .next-page h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 26px;
-    margin: 0;
-  }
-
-  /* FULLSCREEN IMAGE VIEWER */
-
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0,0,0,0.92);
-    padding: 50px 24px;
-  }
-
-  .lightbox.open {
-    display: flex;
-    animation: panel-in 0.2s ease;
-  }
-
-  .lightbox img {
-    max-width: 95vw;
-    max-height: 85vh;
-    object-fit: contain;
-    background: white;
-  }
-
-  .lightbox-close {
-    position: absolute;
-    top: 18px;
-    right: 24px;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(255,255,255,0.4);
-    background: transparent;
-    color: white;
-    border-radius: 50%;
-    font-size: 28px;
-    cursor: pointer;
-  }
-
-  /* MOBILE RESPONSIVENESS */
-
-  @media (max-width: 820px) {
-
-    .sec-split {
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .spec-table {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .spec-cell:nth-child(2) {
-      border-right: 0;
-    }
-
-    .spec-cell:nth-child(-n+2) {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .mechanism-steps {
-      grid-template-columns: 1fr;
-    }
-
-  }
-
-  @media (max-width: 640px) {
-
-    .container,
-    .masthead {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    .mast-meta {
-      display: none;
-    }
-
-    .section {
-      padding: 44px 0;
-    }
-
-    .bp-header {
-      padding-top: 40px;
-    }
-
-    .mode-grid,
-    .role-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .result-card {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .figure-frame {
-      padding: 10px;
-    }
-
-    .test-tab {
-      font-size: 17px;
-      padding: 14px 6px;
-    }
-
-    .test-panel {
-      padding: 10px;
-    }
-
-    .dock {
-      padding: 6px;
-      gap: 1px;
-      max-width: calc(100vw - 12px);
-    }
-
-    .dock a {
-      font-size: 11px;
-      padding: 8px 10px;
-    }
-
-    .dock-theme {
-      width: 28px;
-      height: 28px;
-    }
-
-    .bus-labels {
-      gap: 8px;
-    }
-
-    .bus-labels span {
-      font-size: 9px;
-    }
-
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-
-    .js .anim {
-      opacity: 1;
-      transform: none;
-    }
-
-  }
+}
 
 </style>
 </head>
@@ -948,11 +919,11 @@
 <body>
 
 <script>
-  try {
-    if (localStorage.getItem("bt-lay2-theme") === "dark") {
-      document.body.classList.add("dark");
-    }
-  } catch (error) {}
+try {
+  if (localStorage.getItem("bt-lay2-theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+} catch (error) {}
 </script>
 
 <div class="frame-guides"></div>
@@ -960,8 +931,6 @@
 <div class="progress-track">
   <div id="progress-bar"></div>
 </div>
-
-<!-- TOP HEADER -->
 
 <header class="masthead">
 
@@ -978,872 +947,868 @@
 
 <main class="container">
 
-  <!-- PROJECT HERO -->
+<!-- PROJECT HEADER -->
 
-  <section class="bp-header anim">
+<section class="bp-header anim">
 
-    <div class="bp-tag">
-      Sustainable Engineering Design // Team F8
+  <div class="bp-tag">
+    Sustainable Engineering Design // Team F8
+  </div>
+
+  <h1 class="bp-h1">
+    Modular Electric Bus System
+  </h1>
+
+  <p class="bp-sub">
+    Changing public transit so you never have to wait for a bus again.
+  </p>
+
+  <div class="project-meta">
+    APSC 169 | Sustainable Engineering Design | Team F8 | 2026
+  </div>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/bus-assembly.png"
+      alt="Modular electric bus with two detachable passenger carriages"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      DWG 01 // Modular electric bus concept with detachable passenger carriages.
+    </figcaption>
+
+  </figure>
+
+  <div class="spec-table">
+
+    <div class="spec-cell">
+      <div class="spec-val">12 m</div>
+      <div class="spec-lbl">Main Bus</div>
     </div>
 
-    <h1 class="bp-h1">
-      Modular Electric Bus System
-    </h1>
-
-    <p class="bp-sub">
-      Changing public transit so you never have to wait for a bus again.
-    </p>
-
-    <div class="project-meta">
-      APSC 169 | Sustainable Engineering Design | Team F8 | 2026
+    <div class="spec-cell">
+      <div class="spec-val">8 m</div>
+      <div class="spec-lbl">Carriage</div>
     </div>
 
-    <figure class="figure-frame">
-
-      <img
-        src="./project-media/bus-assembly.png"
-        alt="Modular electric bus with two detachable passenger carriages"
-        data-zoom
-      >
-
-      <div class="bus-labels">
-        <span>Main Electric Bus</span>
-        <span>Carriage</span>
-        <span>Carriage</span>
-      </div>
-
-      <figcaption class="figure-caption">
-        DWG 01 // Modular electric bus concept with detachable passenger carriages.
-      </figcaption>
-
-    </figure>
-
-    <div class="spec-table">
-
-      <div class="spec-cell">
-        <div class="spec-val">12 m</div>
-        <div class="spec-lbl">Main Bus</div>
-      </div>
-
-      <div class="spec-cell">
-        <div class="spec-val">8 m</div>
-        <div class="spec-lbl">Carriage</div>
-      </div>
-
-      <div class="spec-cell">
-        <div class="spec-val">1.50 m</div>
-        <div class="spec-lbl">Separation</div>
-      </div>
-
-      <div class="spec-cell">
-        <div class="spec-val">0.391 m</div>
-        <div class="spec-lbl">Reported Clearance at 45&deg;</div>
-      </div>
-
+    <div class="spec-cell">
+      <div class="spec-val">1.50 m</div>
+      <div class="spec-lbl">Separation</div>
     </div>
 
-  </section>
-
-  <!-- CONTENTS -->
-
-  <nav class="contents anim" aria-label="Project contents">
-    <a href="#context">01 / Context</a>
-    <a href="#concept">02 / Our Concept</a>
-    <a href="#design">03 / Design</a>
-    <a href="#testing">04 / Testing</a>
-    <a href="#coupling">05 / Coupling</a>
-    <a href="#final">06 / Final Prototype</a>
-    <a href="#outcome">07 / My Roles</a>
-  </nav>
-
-  <!-- CONTEXT -->
-
-  <section class="section sec-split anim" id="context">
-
-    <div>
-      <div class="bp-tag">01 // The Problem</div>
-      <h2 class="sec-h2">Context</h2>
+    <div class="spec-cell">
+      <div class="spec-val">0.391 m</div>
+      <div class="spec-lbl">Reported Clearance at 45&deg;</div>
     </div>
 
-    <div class="prose">
+  </div>
 
-      <p>
-        Have you ever waited for a bus, only for it to arrive completely full?
-        A few hours later, that same bus might be travelling around with barely
-        anyone on board.
-      </p>
+</section>
 
-      <p>This raised a question for our team:</p>
+<!-- PROJECT CONTENTS -->
 
-      <div class="question">
-        What if we could change the size of the bus itself?
-      </div>
+<nav class="contents anim" aria-label="Project contents">
 
-      <p>
-        Our plan was to develop a flexible transit system for UBC Okanagan
-        while considering accessibility, sustainability, safety, and adapting
-        to the existing infrastructure.
-      </p>
+  <a href="#context">01 / Context</a>
+  <a href="#concept">02 / Our Concept</a>
+  <a href="#design">03 / Design</a>
+  <a href="#testing">04 / Testing</a>
+  <a href="#coupling">05 / Coupling</a>
+  <a href="#final">06 / Final Prototype</a>
+  <a href="#outcome">07 / My Roles</a>
 
-    </div>
+</nav>
 
-  </section>
+<!-- CONTEXT -->
 
-  <!-- OUR CONCEPT -->
+<section class="section sec-split anim" id="context">
 
-  <section class="section sec-split anim" id="concept">
+  <div>
+    <div class="bp-tag">01 // The Problem</div>
+    <h2 class="sec-h2">Context</h2>
+  </div>
 
-    <div>
-      <div class="bp-tag">02 // Proposed Solution</div>
-      <h2 class="sec-h2">Our Concept</h2>
-    </div>
-
-    <div class="prose">
-
-      <p>
-        Our proposed solution pairs a 12 m main electric bus with an 8 m
-        detachable passenger carriage. Instead of operating buses with a
-        fixed passenger capacity throughout the day, carriages could be
-        attached or detached depending on passenger demand.
-      </p>
-
-      <div class="mode-grid">
-
-        <div class="mode-card">
-          <h3>01 // Peak Hours</h3>
-          <p>
-            Additional passenger carriages could be attached to increase
-            capacity during periods of high demand.
-          </p>
-        </div>
-
-        <div class="mode-card">
-          <h3>02 // Off-Peak Hours</h3>
-          <p>
-            Empty carriages could be detached and stored, allowing the main
-            electric bus to operate independently.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FROM IDEA TO DESIGN -->
-
-  <section class="section anim" id="design">
-
-    <div class="bp-tag">03 // Concept Development</div>
-
-    <h2 class="sec-h2">
-      From Idea to Design
-    </h2>
-
-    <figure class="figure-frame">
-
-      <img
-        src="./project-media/concept-sketch.png"
-        alt="Early collaborative modular bus concept sketch"
-        loading="lazy"
-        data-zoom
-      >
-
-      <figcaption class="figure-caption">
-        FIG 02 // Early collaborative sketch looking into detachable
-        carriages, accessibility, and passenger layout.
-      </figcaption>
-
-    </figure>
-
-    <h3 class="subheading">
-      Weighted Decision Matrix
-    </h3>
+  <div class="prose">
 
     <p>
-      Our team compared six transportation alternatives across seven
-      evaluation criteria to determine which concept should be developed
-      further.
+      Have you ever waited for a bus, only for it to arrive completely full?
+      A few hours later, that same bus might be travelling around with barely
+      anyone on board.
     </p>
 
-    <div class="matrix-wrap" tabindex="0">
+    <p>This raised a question for our team:</p>
 
-      <table>
-
-        <thead>
-          <tr>
-            <th>Evaluation Criteria</th>
-            <th>Weight</th>
-            <th class="selected-column">Modular Carriages</th>
-            <th>Electric Shuttle Network</th>
-            <th>Express Bus</th>
-            <th>On-Demand Shuttle</th>
-            <th>Electric Double Decker</th>
-            <th>Hot-Swap Batteries</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>Demand flexibility</td>
-            <td>20%</td>
-            <td class="selected-column">5</td>
-            <td>4</td>
-            <td>2</td>
-            <td>5</td>
-            <td>2</td>
-            <td>3</td>
-          </tr>
-
-          <tr>
-            <td>Passenger accessibility</td>
-            <td>20%</td>
-            <td class="selected-column">4</td>
-            <td>4</td>
-            <td>4</td>
-            <td>4</td>
-            <td>4</td>
-            <td>3</td>
-          </tr>
-
-          <tr>
-            <td>Construction and operating costs</td>
-            <td>15%</td>
-            <td class="selected-column">3</td>
-            <td>2</td>
-            <td>2</td>
-            <td>3</td>
-            <td>2</td>
-            <td>2</td>
-          </tr>
-
-          <tr>
-            <td>Passenger capacity</td>
-            <td>15%</td>
-            <td class="selected-column">5</td>
-            <td>2</td>
-            <td>4</td>
-            <td>2</td>
-            <td>5</td>
-            <td>4</td>
-          </tr>
-
-          <tr>
-            <td>Road and bus stop compatibility</td>
-            <td>10%</td>
-            <td class="selected-column">3</td>
-            <td>5</td>
-            <td>5</td>
-            <td>5</td>
-            <td>5</td>
-            <td>5</td>
-          </tr>
-
-          <tr>
-            <td>Maintenance</td>
-            <td>10%</td>
-            <td class="selected-column">3</td>
-            <td>3</td>
-            <td>3</td>
-            <td>2</td>
-            <td>4</td>
-            <td>2</td>
-          </tr>
-
-          <tr>
-            <td>Environmental sustainability</td>
-            <td>10%</td>
-            <td class="selected-column">4</td>
-            <td>5</td>
-            <td>3</td>
-            <td>3</td>
-            <td>5</td>
-            <td>4</td>
-          </tr>
-
-          <tr class="total-row">
-            <td>Reported Total Weighted Score</td>
-            <td>100%</td>
-            <td class="selected-column">4.00</td>
-            <td>3.50</td>
-            <td>3.60</td>
-            <td>3.55</td>
-            <td>3.65</td>
-            <td>3.20</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
+    <div class="question">
+      What if we could change the size of the bus itself?
     </div>
-
-    <p class="matrix-note">
-      Rating scale: 1 = Very Poor, 2 = Poor, 3 = Average,
-      4 = Good, 5 = Excellent.
-      Weighted scores are calculated by multiplying each rating by its
-      assigned weight.
-    </p>
-
-    <p class="matrix-note">
-      Source: Team F8 weighted decision matrix. Scores reproduced as
-      reported in the original project documentation.
-    </p>
-
-    <div class="result-card">
-
-      <div class="result-value">
-        4.00/5.00
-      </div>
-
-      <div>
-        <h3>Modular Carriages</h3>
-
-        <p>
-          The modular bus received the highest baseline score; therefore,
-          our team chose this concept for further investigation.
-        </p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FIRST PROTOTYPE AND TESTING -->
-
-  <section class="section anim" id="testing">
-
-    <div class="bp-tag">04 // Prototype 01</div>
-
-    <h2 class="sec-h2">
-      First Prototype &amp; Testing
-    </h2>
 
     <p>
-      Going from an initial sketch to a comprehensive virtual prototype.
+      Our plan was to develop a flexible transit system for UBC Okanagan
+      while considering accessibility, sustainability, safety, and adapting
+      to the existing infrastructure.
     </p>
 
-    <figure class="figure-frame">
+  </div>
 
-      <img
-        src="./project-media/bus-layout.png"
-        alt="Dimensioned top-view sketch of the main bus and detachable carriage"
-        loading="lazy"
-        data-zoom
-      >
+</section>
 
-      <figcaption class="figure-caption">
-        FIG 03 // Preliminary top-view layout showing vehicle dimensions,
-        passenger seating, entrances and wheelchair spaces.
-      </figcaption>
+<!-- OUR CONCEPT -->
 
-    </figure>
+<section class="section sec-split anim" id="concept">
+
+  <div>
+    <div class="bp-tag">02 // Proposed Solution</div>
+    <h2 class="sec-h2">Our Concept</h2>
+  </div>
+
+  <div class="prose">
 
     <p>
-      Connecting multiple carriages is simple until the bus needs to turn.
-      I developed a GeoGebra model to investigate how the separation and
-      relative turning angle affected the clearance between the bodies
-      of the bus.
+      A modular electric bus capable of attaching and detaching passenger
+      carriages depending on demand. Our proposed solution pairs a 12 m
+      main electric bus with an 8 m detachable passenger carriage.
     </p>
 
-    <h3 class="subheading">
-      Comparing Three Separation Distances
-    </h3>
+    <div class="mode-grid">
 
-    <p>
-      Three separation gaps were investigated at four relative turning
-      angles: 0&deg;, 15&deg;, 30&deg;, and 45&deg;.
-      Select a separation distance below to explore the model at 45&deg;.
-    </p>
+      <div class="mode-card">
 
-    <!-- INTERACTIVE TEST SELECTOR -->
-
-    <div class="test-tabs" role="group" aria-label="Select separation distance">
-
-      <button
-        class="test-tab active"
-        data-target="test100"
-        aria-pressed="true"
-        type="button"
-      >
-        1.00 m
-        <small>TEST 01 / OVERLAP</small>
-      </button>
-
-      <button
-        class="test-tab"
-        data-target="test125"
-        aria-pressed="false"
-        type="button"
-      >
-        1.25 m
-        <small>TEST 02 / CLEARANCE</small>
-      </button>
-
-      <button
-        class="test-tab"
-        data-target="test150"
-        aria-pressed="false"
-        type="button"
-      >
-        1.50 m
-        <small>TEST 03 / SELECTED</small>
-      </button>
-
-    </div>
-
-    <!-- TEST ONE -->
-
-    <div class="test-panel active" id="test100">
-
-      <img
-        src="./project-media/clearance-100.png"
-        alt="GeoGebra model with a 1 metre separation gap at 45 degrees"
-        loading="lazy"
-        data-zoom
-      >
-
-      <div class="test-result failed">
-
-        <strong>Overlap Detected</strong>
+        <h3>01 // Off-Peak Operation</h3>
 
         <p>
-          A 1.00 m separation gap resulted in overlap between the main
-          bus and carriage at the largest tested turning angle.
+          Empty carriages could be detached and stored, allowing the
+          main electric bus to operate independently.
+        </p>
+
+      </div>
+
+      <div class="mode-card">
+
+        <h3>02 // Peak-Hour Operation</h3>
+
+        <p>
+          Additional carriages could be attached to accommodate
+          increased passenger demand.
         </p>
 
       </div>
 
     </div>
 
-    <!-- TEST TWO -->
-
-    <div class="test-panel" id="test125">
-
-      <img
-        src="./project-media/clearance-125.png"
-        alt="GeoGebra model with a 1.25 metre separation gap at 45 degrees"
-        loading="lazy"
-        data-zoom
-      >
-
-      <div class="test-result caution">
-
-        <strong>0.160 m Reported Clearance</strong>
-
-        <p>
-          Increasing the separation distance reduced the risk of overlap
-          within the geometric model.
-        </p>
-
-      </div>
-
-    </div>
-
-    <!-- TEST THREE -->
-
-    <div class="test-panel" id="test150">
-
-      <img
-        src="./project-media/clearance-150.png"
-        alt="GeoGebra model with a 1.50 metre separation gap at 45 degrees"
-        loading="lazy"
-        data-zoom
-      >
-
-      <div class="test-result passed">
-
-        <strong>0.391 m Reported Clearance</strong>
-
-        <p>
-          The 1.50 m separation provided the largest reported clearance
-          of the three tested gaps.
-        </p>
-
-      </div>
-
-    </div>
-
-    <div class="matrix-wrap">
-
-      <table style="min-width: 380px;">
-
-        <thead>
-          <tr>
-            <th>Separation</th>
-            <th>Relative Angle</th>
-            <th>Reported Result</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>1.00 m</td>
-            <td>45&deg;</td>
-            <td class="failed">Overlap</td>
-          </tr>
-
-          <tr>
-            <td>1.25 m</td>
-            <td>45&deg;</td>
-            <td class="caution">0.160 m</td>
-          </tr>
-
-          <tr>
-            <td>1.50 m</td>
-            <td>45&deg;</td>
-            <td class="selected-column">0.391 m</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <div class="result-card">
-
-      <div class="result-value">1.50 m</div>
-
-      <div>
-
-        <h3>Separation Gap</h3>
-
-        <p>
-          This gap was selected for further development because it
-          provided the largest clearance compared to the other tested gaps.
-        </p>
-
-      </div>
-
-    </div>
-
-    <p class="matrix-note">
-      Results represent virtual geometric testing and do not establish
-      real-world vehicle safety or road compatibility.
-    </p>
-
-  </section>
-
-  <!-- AUTOMATIC COUPLING MECHANISM -->
-
-  <section class="section anim" id="coupling">
-
-    <div class="bp-tag">05 // Prototype 02</div>
-
-    <h2 class="sec-h2">
-      Automatic Coupling Mechanism Prototype
-    </h2>
-
-    <p>
-      Our next challenge was creating a connecting mechanism that could
-      securely attach and detach each body quickly and safely. The mechanism
-      must be able to pull multiple carriages without detaching mid-drive.
-      The proposed C-shaped coupling incorporates a rotating collar,
-      permanent pin, retaining bolt and three connection checks.
-    </p>
-
-    <figure class="figure-frame">
-
-      <img
-        src="./project-media/coupling-cad.png"
-        alt="Two enlarged CAD views of the proposed C-shaped coupling mechanism"
-        loading="lazy"
-        data-zoom
-      >
-
-      <figcaption class="figure-caption">
-        FIG 04 // Enlarged views of the coupling with the hook.
-        Proposed locking mechanism designed to connect the main bus and
-        its passenger carriages. Focused prototype.
-      </figcaption>
-
-    </figure>
-
-    <div class="mechanism-steps">
-
-      <div class="mechanism-step">
-
-        <div class="step-number">01 // Alignment</div>
-
-        <h3>Approach</h3>
-
-        <p>
-          The carriage and main bus align their connecting mechanisms
-          before engagement.
-        </p>
-
-      </div>
-
-      <div class="mechanism-step">
-
-        <div class="step-number">02 // Engagement</div>
-
-        <h3>Capture</h3>
-
-        <p>
-          The C-shaped coupling receives the connecting pin and the
-          rotating collar moves into its proposed locking position.
-        </p>
-
-      </div>
-
-      <div class="mechanism-step">
-
-        <div class="step-number">03 // Verification</div>
-
-        <h3>Secure Connection</h3>
-
-        <p>
-          The retaining bolt and connection checks are intended to
-          confirm engagement before the vehicle can operate.
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FINAL PROTOTYPE -->
-
-  <section class="section anim" id="final">
-
-    <div class="bp-tag">06 // Prototype 03</div>
-
-    <h2 class="sec-h2">
-      Final Prototype
-    </h2>
-
-    <figure class="figure-frame">
-
-      <img
-        src="./project-media/final-assembly.png"
-        alt="Final modular electric bus CAD assembly"
-        loading="lazy"
-        data-zoom
-      >
-
-      <figcaption class="figure-caption">
-        FIG 05 // Full CAD assembly showing the main bus, passenger
-        carriages and coupling locations.
-      </figcaption>
-
-    </figure>
-
-    <p>
-      Our final prototype brought together the vehicle geometry and
-      coupling mechanism into an integrated three-dimensional model.
-      Comprehensive prototype.
-    </p>
-
-    <figure class="figure-frame">
-
-      <img
-        src="./project-media/coupling-stages.png"
-        alt="Separated, partially engaged, and fully coupled positions of the locking mechanism"
-        loading="lazy"
-        data-zoom
-      >
-
-      <figcaption class="figure-caption">
-        FIG 06 // Side-by-side views of the separated, partially engaged,
-        and fully coupled positions.
-      </figcaption>
-
-    </figure>
-
-    <div class="mechanism-steps">
-
-      <div class="mechanism-step">
-        <div class="step-number">STATE 01</div>
-        <h3>Separated</h3>
-        <p>The carriage and coupling mechanism are disconnected.</p>
-      </div>
-
-      <div class="mechanism-step">
-        <div class="step-number">STATE 02</div>
-        <h3>Partially Engaged</h3>
-        <p>The pin enters the coupling before the collar is rotated.</p>
-      </div>
-
-      <div class="mechanism-step">
-        <div class="step-number">STATE 03</div>
-        <h3>Fully Coupled</h3>
-        <p>The mechanism is shown in its intended locked configuration.</p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- OUTCOME AND MY ROLES -->
-
-  <section class="section anim" id="outcome">
-
-    <div class="bp-tag">07 // Outcome &amp; Contributions</div>
-
-    <h2 class="sec-h2">
-      Outcome &amp; My Roles
-    </h2>
-
-    <div class="prose">
-
-      <p>
-        By the end of our project, we had developed three virtual prototypes.
-        There is still quite a bit of work to be done, though. We know how
-        much space the carriages need when turning in our model, but how
-        would they behave on an actual road? We'd need to build and
-        physically test the coupling mechanism and consider how the bus
-        would steer and brake before putting our design into practice.
-      </p>
-
-    </div>
-
-    <div class="role-grid">
-
-      <article class="role-box">
-
-        <div class="bp-tag">
-          Contribution 01
-        </div>
-
-        <h3>Preliminary Design</h3>
-
-        <p>
-          I sketched the initial layout of the bus and its carriage,
-          working out their dimensions and where the seats, entrances,
-          and wheelchair spaces could be placed.
-        </p>
-
-      </article>
-
-      <article class="role-box">
-
-        <div class="bp-tag">
-          Contribution 02
-        </div>
-
-        <h3>Geometric Modelling &amp; Simulation</h3>
-
-        <p>
-          I used GeoGebra to figure out how far apart the bus and its
-          carriage needed to be so they wouldn't collide when turning.
-          I tested three different gaps at four different angles.
-          Of the three gaps, 1.50 m worked best, leaving 0.391 m of
-          clearance at 45&deg;.
-        </p>
-
-      </article>
-
-      <article class="role-box">
-
-        <div class="bp-tag">
-          Contribution 03
-        </div>
-
-        <h3>Weighted Decision Matrix</h3>
-
-        <p>
-          I created a WDM to compare six of our proposed solutions.
-          We had to consider more than just which bus could carry the
-          most people. Cost, accessibility, maintenance, and sustainability
-          were all important factors in our decision.
-        </p>
-
-      </article>
-
-      <article class="role-box">
-
-        <div class="bp-tag">
-          Contribution 04
-        </div>
-
-        <h3>Research &amp; Report Writing</h3>
-
-        <p>
-          Alongside developing my prototype, I researched existing
-          transportation systems and helped write our team reports,
-          explaining how we tested our designs and why we made certain
-          changes.
-        </p>
-
-      </article>
-
-    </div>
-
-  </section>
-
-  <!-- PROJECT VIDEO -->
-
-  <section class="section anim" id="presentation">
-
-    <div class="bp-tag">08 // Project Deliverable</div>
-
-    <h2 class="sec-h2">
-      Final Design Presentation
-    </h2>
-
-    <p>
-      Our team's final video presentation explaining the proposed modular
-      electric bus system, the development of our prototypes, and our
-      design considerations.
-    </p>
-
-    <div class="video-frame">
-
-      <iframe
-        src="https://www.youtube.com/embed/R1tmtcV1TmQ"
-        title="Modular Electric Bus System — Final Design Presentation"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
-
-    </div>
-
-    <div style="margin-top:20px;">
-
-      <a
-        class="button-link"
-        href="https://www.youtube.com/watch?v=R1tmtcV1TmQ"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Watch on YouTube &rarr;
-      </a>
-
-    </div>
-
-  </section>
-
-  <!-- NEXT PAGE -->
-
-  <section class="next-page anim">
+  </div>
+
+</section>
+
+<!-- FROM IDEA TO DESIGN -->
+
+<section class="section anim" id="design">
+
+  <div class="bp-tag">03 // Concept Development</div>
+
+  <h2 class="sec-h2">
+    From Idea to Design
+  </h2>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/concept-sketch.png"
+      alt="Early collaborative modular bus C-Sketch"
+      loading="lazy"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      FIG 02 // Early collaborative sketch looking into detachable
+      carriages, accessibility, and passenger layout.
+    </figcaption>
+
+  </figure>
+
+  <h3 class="subheading">
+    Weighted Decision Matrix
+  </h3>
+
+  <p>
+    Our team compared six transportation alternatives across seven
+    evaluation criteria to determine which concept should be developed
+    further.
+  </p>
+
+  <div class="matrix-wrap" tabindex="0">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Evaluation Criteria</th>
+          <th>Weight</th>
+          <th class="selected-column">Modular Carriages</th>
+          <th>Electric Shuttle Network</th>
+          <th>Express Bus</th>
+          <th>On-Demand Shuttle</th>
+          <th>Electric Double Decker</th>
+          <th>Hot-Swap Batteries</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Demand flexibility</td>
+          <td>20%</td>
+          <td class="selected-column">5</td>
+          <td>4</td>
+          <td>2</td>
+          <td>5</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+
+        <tr>
+          <td>Passenger accessibility</td>
+          <td>20%</td>
+          <td class="selected-column">4</td>
+          <td>4</td>
+          <td>4</td>
+          <td>4</td>
+          <td>4</td>
+          <td>3</td>
+        </tr>
+
+        <tr>
+          <td>Construction and operating costs</td>
+          <td>15%</td>
+          <td class="selected-column">3</td>
+          <td>2</td>
+          <td>2</td>
+          <td>3</td>
+          <td>2</td>
+          <td>2</td>
+        </tr>
+
+        <tr>
+          <td>Passenger capacity</td>
+          <td>15%</td>
+          <td class="selected-column">5</td>
+          <td>2</td>
+          <td>4</td>
+          <td>2</td>
+          <td>5</td>
+          <td>4</td>
+        </tr>
+
+        <tr>
+          <td>Road and bus stop compatibility</td>
+          <td>10%</td>
+          <td class="selected-column">3</td>
+          <td>5</td>
+          <td>5</td>
+          <td>5</td>
+          <td>5</td>
+          <td>5</td>
+        </tr>
+
+        <tr>
+          <td>Maintenance</td>
+          <td>10%</td>
+          <td class="selected-column">3</td>
+          <td>3</td>
+          <td>3</td>
+          <td>2</td>
+          <td>4</td>
+          <td>2</td>
+        </tr>
+
+        <tr>
+          <td>Environmental sustainability</td>
+          <td>10%</td>
+          <td class="selected-column">4</td>
+          <td>5</td>
+          <td>3</td>
+          <td>3</td>
+          <td>5</td>
+          <td>4</td>
+        </tr>
+
+        <tr class="total-row">
+          <td>Reported Total Weighted Score</td>
+          <td>100%</td>
+          <td class="selected-column">4.00</td>
+          <td>3.50</td>
+          <td>3.60</td>
+          <td>3.55</td>
+          <td>3.65</td>
+          <td>3.20</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="matrix-note">
+    Rating scale: 1 = Very Poor, 2 = Poor, 3 = Average,
+    4 = Good, 5 = Excellent. Weighted scores are calculated
+    by multiplying each rating by its assigned weight.
+  </p>
+
+  <p class="matrix-note">
+    Source: Team F8 weighted decision matrix. Scores reproduced
+    as reported in the original project documentation.
+  </p>
+
+  <div class="result-card">
+
+    <div class="result-value">4.00/5.00</div>
 
     <div>
 
-      <div class="bp-tag">
-        Continue Exploring
-      </div>
+      <h3>Modular Carriages</h3>
 
-      <h3>Personal Reflection</h3>
+      <p>
+        The modular bus received the highest baseline score; therefore,
+        our team chose this concept for further investigation.
+      </p>
 
     </div>
 
-    <a class="button-link" href="project-reflection.html">
-      Read My Reflection &rarr;
+  </div>
+
+</section>
+
+<!-- FIRST PROTOTYPE AND TESTING -->
+
+<section class="section anim" id="testing">
+
+  <div class="bp-tag">04 // Prototype 01</div>
+
+  <h2 class="sec-h2">
+    First Prototype &amp; Testing
+  </h2>
+
+  <p>
+    Going from an initial sketch to a comprehensive virtual prototype.
+  </p>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/bus-layout.png"
+      alt="Dimensioned top-view sketch of the main bus and detachable carriage"
+      loading="lazy"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      FIG 03 // Preliminary top-view layout showing vehicle dimensions,
+      passenger seating, entrances and wheelchair spaces.
+    </figcaption>
+
+  </figure>
+
+  <p>
+    Connecting multiple carriages is simple until the bus needs to turn.
+    I developed a GeoGebra model to investigate how the separation and
+    relative turning angle affected the clearance between the bodies
+    of the bus.
+  </p>
+
+  <h3 class="subheading">
+    Comparing Three Separation Distances
+  </h3>
+
+  <p>
+    Three separation gaps were investigated at four relative turning
+    angles: 0&deg;, 15&deg;, 30&deg;, and 45&deg;.
+    Select a separation distance below to explore the model at 45&deg;.
+  </p>
+
+  <div class="test-tabs" role="group" aria-label="Select separation distance">
+
+    <button
+      class="test-tab active"
+      data-target="test100"
+      aria-pressed="true"
+      type="button"
+    >
+      1.00 m
+      <small>TEST 01 / OVERLAP</small>
+    </button>
+
+    <button
+      class="test-tab"
+      data-target="test125"
+      aria-pressed="false"
+      type="button"
+    >
+      1.25 m
+      <small>TEST 02 / CLEARANCE</small>
+    </button>
+
+    <button
+      class="test-tab"
+      data-target="test150"
+      aria-pressed="false"
+      type="button"
+    >
+      1.50 m
+      <small>TEST 03 / SELECTED</small>
+    </button>
+
+  </div>
+
+  <!-- TEST 1 -->
+
+  <div class="test-panel active" id="test100">
+
+    <img
+      src="./photos/clearance-100.png"
+      alt="GeoGebra model with a 1 metre separation gap at 45 degrees"
+      loading="lazy"
+      data-zoom
+    >
+
+    <div class="test-result failed">
+
+      <strong>Overlap Detected</strong>
+
+      <p>
+        A 1.00 m separation gap resulted in overlap between the main
+        bus and carriage at the largest tested turning angle.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- TEST 2 -->
+
+  <div class="test-panel" id="test125">
+
+    <img
+      src="./photos/clearance-125.png"
+      alt="GeoGebra model with a 1.25 metre separation gap at 45 degrees"
+      loading="lazy"
+      data-zoom
+    >
+
+    <div class="test-result caution">
+
+      <strong>0.160 m Reported Clearance</strong>
+
+      <p>
+        Increasing the separation distance reduced the risk of overlap
+        within the geometric model.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- TEST 3 -->
+
+  <div class="test-panel" id="test150">
+
+    <img
+      src="./photos/clearance-150.png"
+      alt="GeoGebra model with a 1.50 metre separation gap at 45 degrees"
+      loading="lazy"
+      data-zoom
+    >
+
+    <div class="test-result passed">
+
+      <strong>0.391 m Reported Clearance</strong>
+
+      <p>
+        The 1.50 m separation provided the largest reported clearance
+        of the three tested gaps.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="matrix-wrap">
+
+    <table style="min-width:380px;">
+
+      <thead>
+
+        <tr>
+          <th>Separation</th>
+          <th>Relative Angle</th>
+          <th>Reported Result</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>1.00 m</td>
+          <td>45&deg;</td>
+          <td class="failed">Overlap</td>
+        </tr>
+
+        <tr>
+          <td>1.25 m</td>
+          <td>45&deg;</td>
+          <td class="caution">0.160 m</td>
+        </tr>
+
+        <tr>
+          <td>1.50 m</td>
+          <td>45&deg;</td>
+          <td class="selected-column">0.391 m</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div class="result-card">
+
+    <div class="result-value">1.50 m</div>
+
+    <div>
+
+      <h3>Separation Gap</h3>
+
+      <p>
+        This gap was selected for further development because it
+        provided the largest clearance compared to the other tested gaps.
+      </p>
+
+    </div>
+
+  </div>
+
+  <p class="matrix-note">
+    Results represent virtual geometric testing and do not establish
+    real-world vehicle safety or road compatibility.
+  </p>
+
+</section>
+
+<!-- AUTOMATIC COUPLING MECHANISM -->
+
+<section class="section anim" id="coupling">
+
+  <div class="bp-tag">05 // Prototype 02</div>
+
+  <h2 class="sec-h2">
+    Automatic Coupling Mechanism Prototype
+  </h2>
+
+  <p>
+    Our next challenge was creating a connecting mechanism that could
+    securely attach and detach each body quickly and safely. The mechanism
+    must be able to pull multiple carriages without detaching mid-drive.
+    The proposed C-shaped coupling incorporates a rotating collar,
+    permanent pin, retaining bolt and three connection checks.
+  </p>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/coupling-cad.png"
+      alt="Two enlarged CAD views of the proposed C-shaped coupling mechanism"
+      loading="lazy"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      FIG 04 // Enlarged views of the coupling with the hook.
+      Proposed locking mechanism designed to connect the main bus
+      and its passenger carriages. Focused prototype.
+    </figcaption>
+
+  </figure>
+
+  <div class="mechanism-steps">
+
+    <div class="mechanism-step">
+
+      <div class="step-number">01 // Alignment</div>
+
+      <h3>Approach</h3>
+
+      <p>
+        The carriage and main bus align their connecting mechanisms
+        before engagement.
+      </p>
+
+    </div>
+
+    <div class="mechanism-step">
+
+      <div class="step-number">02 // Engagement</div>
+
+      <h3>Capture</h3>
+
+      <p>
+        The C-shaped coupling receives the connecting pin and the rotating
+        collar moves into its proposed locking position.
+      </p>
+
+    </div>
+
+    <div class="mechanism-step">
+
+      <div class="step-number">03 // Verification</div>
+
+      <h3>Secure Connection</h3>
+
+      <p>
+        The retaining bolt and connection checks are intended to confirm
+        engagement before the vehicle can operate.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL PROTOTYPE -->
+
+<section class="section anim" id="final">
+
+  <div class="bp-tag">06 // Prototype 03</div>
+
+  <h2 class="sec-h2">Final Prototype</h2>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/final-assembly.png"
+      alt="Final modular electric bus CAD assembly"
+      loading="lazy"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      FIG 05 // Full CAD assembly showing the main bus,
+      passenger carriages and coupling locations.
+    </figcaption>
+
+  </figure>
+
+  <p>
+    Our final prototype brought together the vehicle geometry and coupling
+    mechanism into an integrated three-dimensional model.
+    Comprehensive prototype.
+  </p>
+
+  <figure class="figure-frame">
+
+    <img
+      src="./photos/coupling-stages.png"
+      alt="Separated, partially engaged, and fully coupled positions of the locking mechanism"
+      loading="lazy"
+      data-zoom
+    >
+
+    <figcaption class="figure-caption">
+      FIG 06 // Side-by-side views of the separated,
+      partially engaged, and fully coupled positions.
+    </figcaption>
+
+  </figure>
+
+  <div class="mechanism-steps">
+
+    <div class="mechanism-step">
+      <div class="step-number">STATE 01</div>
+      <h3>Separated</h3>
+      <p>
+        The carriage and coupling mechanism are disconnected.
+      </p>
+    </div>
+
+    <div class="mechanism-step">
+      <div class="step-number">STATE 02</div>
+      <h3>Partially Engaged</h3>
+      <p>
+        The pin enters the coupling before the collar is rotated.
+      </p>
+    </div>
+
+    <div class="mechanism-step">
+      <div class="step-number">STATE 03</div>
+      <h3>Fully Coupled</h3>
+      <p>
+        The mechanism is shown in its intended locked configuration.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- OUTCOME AND MY ROLES -->
+
+<section class="section anim" id="outcome">
+
+  <div class="bp-tag">07 // Outcome &amp; Contributions</div>
+
+  <h2 class="sec-h2">
+    Outcome &amp; My Roles
+  </h2>
+
+  <div class="prose">
+
+    <p>
+      By the end of our project, we had developed three virtual prototypes.
+      There is still quite a bit of work to be done, though. We know how
+      much space the carriages need when turning in our model, but how
+      would they behave on an actual road? We'd need to build and
+      physically test the coupling mechanism and consider how the bus
+      would steer and brake before putting our design into practice.
+    </p>
+
+  </div>
+
+  <div class="role-grid">
+
+    <article class="role-box">
+
+      <div class="bp-tag">Contribution 01</div>
+
+      <h3>Preliminary Design</h3>
+
+      <p>
+        I sketched the initial layout of the bus and its carriage,
+        working out their dimensions and where the seats, entrances,
+        and wheelchair spaces could be placed.
+      </p>
+
+    </article>
+
+    <article class="role-box">
+
+      <div class="bp-tag">Contribution 02</div>
+
+      <h3>Geometric Modelling &amp; Simulation</h3>
+
+      <p>
+        I used GeoGebra to figure out how far apart the bus and its
+        carriage needed to be so they wouldn't collide when turning.
+        I tested three different gaps at four different angles.
+        Of the three gaps, 1.50 m worked best, leaving 0.391 m
+        of clearance at 45&deg;.
+      </p>
+
+    </article>
+
+    <article class="role-box">
+
+      <div class="bp-tag">Contribution 03</div>
+
+      <h3>Weighted Decision Matrix</h3>
+
+      <p>
+        I created a WDM to compare six of our proposed solutions.
+        We had to consider more than just which bus could carry the
+        most people. Cost, accessibility, maintenance, and sustainability
+        were all important factors in our decision.
+      </p>
+
+    </article>
+
+    <article class="role-box">
+
+      <div class="bp-tag">Contribution 04</div>
+
+      <h3>Research &amp; Report Writing</h3>
+
+      <p>
+        Alongside developing my prototype, I researched existing
+        transportation systems and helped write our team reports,
+        explaining how we tested our designs and why we made certain
+        changes.
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- PROJECT VIDEO -->
+
+<section class="section anim" id="presentation">
+
+  <div class="bp-tag">08 // Project Deliverable</div>
+
+  <h2 class="sec-h2">
+    Final Design Presentation
+  </h2>
+
+  <p>
+    Our team's final video presentation explaining the proposed modular
+    electric bus system, the development of our prototypes, and our
+    design considerations.
+  </p>
+
+  <div class="video-frame">
+
+    <iframe
+      src="https://www.youtube.com/embed/R1tmtcV1TmQ"
+      title="Modular Electric Bus System — Final Design Presentation"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+
+  </div>
+
+  <div style="margin-top:20px;">
+
+    <a
+      class="button-link"
+      href="https://www.youtube.com/watch?v=R1tmtcV1TmQ"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Watch on YouTube &rarr;
     </a>
 
-  </section>
+  </div>
+
+</section>
+
+<!-- NEXT PAGE -->
+
+<section class="next-page anim">
+
+  <div>
+
+    <div class="bp-tag">
+      Continue Exploring
+    </div>
+
+    <h3>Personal Reflection</h3>
+
+  </div>
+
+  <a class="button-link" href="project-reflection.html">
+    Read My Reflection &rarr;
+  </a>
+
+</section>
 
 </main>
 
-<!-- FLOATING DOCK NAVIGATION -->
+<!-- FLOATING NAVIGATION -->
 
 <nav class="dock" aria-label="Primary navigation">
 
@@ -1877,14 +1842,16 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
+
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+
     </svg>
 
   </button>
 
 </nav>
 
-<!-- FULLSCREEN IMAGE VIEWER -->
+<!-- IMAGE VIEWER -->
 
 <div
   class="lightbox"
@@ -1910,235 +1877,242 @@
 
 <script>
 
-  document.body.classList.add("js");
+document.body.classList.add("js");
 
-  /* SCROLL REVEAL ANIMATIONS */
+/* SCROLL REVEAL */
 
-  if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window) {
 
-    const observer = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver((entries) => {
 
-      entries.forEach((entry) => {
+    entries.forEach((entry) => {
 
-        if (entry.isIntersecting) {
+      if (entry.isIntersecting) {
 
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
 
-        }
-
-      });
-
-    }, { threshold: 0.05 });
-
-    document.querySelectorAll(".anim").forEach((element) => {
-      observer.observe(element);
-    });
-
-  } else {
-
-    document.querySelectorAll(".anim").forEach((element) => {
-      element.classList.add("in");
-    });
-
-  }
-
-  /* READING PROGRESS */
-
-  function updateProgress() {
-
-    const scrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const percent = scrollable > 0
-      ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100))
-      : 0;
-
-    document.getElementById("progress-bar").style.width =
-      percent + "%";
-
-  }
-
-  window.addEventListener("scroll", updateProgress, {
-    passive: true
-  });
-
-  window.addEventListener("resize", updateProgress);
-  updateProgress();
-
-  /* INTERACTIVE GEOGEBRA TEST SELECTOR */
-
-  const tabs = document.querySelectorAll(".test-tab");
-  const panels = document.querySelectorAll(".test-panel");
-
-  tabs.forEach((tab) => {
-
-    tab.addEventListener("click", () => {
-
-      tabs.forEach((item) => {
-
-        item.classList.remove("active");
-        item.setAttribute("aria-pressed", "false");
-
-      });
-
-      panels.forEach((panel) => {
-        panel.classList.remove("active");
-      });
-
-      tab.classList.add("active");
-      tab.setAttribute("aria-pressed", "true");
-
-      const target = document.getElementById(tab.dataset.target);
-
-      if (target) {
-        target.classList.add("active");
       }
 
-      updateProgress();
+    });
+
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll(".anim").forEach((element) => {
+    observer.observe(element);
+  });
+
+} else {
+
+  document.querySelectorAll(".anim").forEach((element) => {
+    element.classList.add("in");
+  });
+
+}
+
+/* READING PROGRESS */
+
+function updateProgress() {
+
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percent = scrollable > 0
+    ? Math.min(100, Math.max(0, window.scrollY / scrollable * 100))
+    : 0;
+
+  document.getElementById("progress-bar").style.width =
+    percent + "%";
+
+}
+
+window.addEventListener("scroll", updateProgress, {
+  passive: true
+});
+
+window.addEventListener("resize", updateProgress);
+window.addEventListener("load", updateProgress);
+updateProgress();
+
+/* GEOGEBRA TEST SELECTOR */
+
+const tabs = document.querySelectorAll(".test-tab");
+const panels = document.querySelectorAll(".test-panel");
+
+tabs.forEach((tab) => {
+
+  tab.addEventListener("click", () => {
+
+    tabs.forEach((item) => {
+
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
 
     });
 
-  });
+    panels.forEach((panel) => {
+      panel.classList.remove("active");
+    });
 
-  /* CLICK TO EXPAND IMAGES */
+    tab.classList.add("active");
+    tab.setAttribute("aria-pressed", "true");
 
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const closeButton = document.getElementById("lightbox-close");
+    const target = document.getElementById(tab.dataset.target);
 
-  let previousFocus = null;
-
-  function openImage(img) {
-
-    previousFocus = img;
-
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
-
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    closeButton.focus();
-
-  }
-
-  function closeImage() {
-
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-
-    lightboxImg.removeAttribute("src");
-
-    if (previousFocus) {
-      previousFocus.focus();
+    if (target) {
+      target.classList.add("active");
     }
 
-  }
-
-  document.querySelectorAll("[data-zoom]").forEach((img) => {
-
-    img.setAttribute("tabindex", "0");
-    img.setAttribute("role", "button");
-    img.setAttribute("aria-label", "Expand image: " + img.alt);
-
-    img.addEventListener("click", () => openImage(img));
-
-    img.addEventListener("keydown", (event) => {
-
-      if (event.key === "Enter" || event.key === " ") {
-
-        event.preventDefault();
-        openImage(img);
-
-      }
-
-    });
+    updateProgress();
 
   });
 
-  closeButton.addEventListener("click", closeImage);
+});
 
-  lightbox.addEventListener("click", (event) => {
+/* CLICK TO EXPAND IMAGES */
 
-    if (event.target === lightbox) {
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const closeButton = document.getElementById("lightbox-close");
+
+let previousFocus = null;
+
+function openImage(img) {
+
+  if (!img.complete || img.naturalWidth === 0) {
+    return;
+  }
+
+  previousFocus = img;
+
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt;
+
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+  closeButton.focus();
+
+}
+
+function closeImage() {
+
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+  lightboxImg.removeAttribute("src");
+
+  if (previousFocus) {
+    previousFocus.focus();
+  }
+
+}
+
+document.querySelectorAll("[data-zoom]").forEach((img) => {
+
+  img.setAttribute("tabindex", "0");
+  img.setAttribute("role", "button");
+  img.setAttribute("aria-label", "Expand image: " + img.alt);
+
+  img.addEventListener("click", () => openImage(img));
+
+  img.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+      event.preventDefault();
+      openImage(img);
+
+    }
+
+  });
+
+  img.addEventListener("load", updateProgress);
+
+});
+
+closeButton.addEventListener("click", closeImage);
+
+lightbox.addEventListener("click", (event) => {
+
+  if (event.target === lightbox) {
+    closeImage();
+  }
+
+});
+
+document.addEventListener("keydown", (event) => {
+
+  if (lightbox.classList.contains("open")) {
+
+    if (event.key === "Escape") {
       closeImage();
     }
 
-  });
+    if (event.key === "Tab") {
 
-  document.addEventListener("keydown", (event) => {
-
-    if (lightbox.classList.contains("open")) {
-
-      if (event.key === "Escape") {
-        closeImage();
-      }
-
-      if (event.key === "Tab") {
-
-        event.preventDefault();
-        closeButton.focus();
-
-      }
+      event.preventDefault();
+      closeButton.focus();
 
     }
 
+  }
+
+});
+
+/* DARK MODE */
+
+(function () {
+
+  const button = document.getElementById("theme-toggle");
+  const icon = document.getElementById("theme-icon");
+
+  const moonSVG =
+    '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+  const sunSVG =
+    '<circle cx="12" cy="12" r="5"/>' +
+    '<line x1="12" y1="1" x2="12" y2="3"/>' +
+    '<line x1="12" y1="21" x2="12" y2="23"/>' +
+    '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>' +
+    '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>' +
+    '<line x1="1" y1="12" x2="3" y2="12"/>' +
+    '<line x1="21" y1="12" x2="23" y2="12"/>' +
+    '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>' +
+    '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+  function applyTheme(dark) {
+
+    document.body.classList.toggle("dark", dark);
+    icon.innerHTML = dark ? sunSVG : moonSVG;
+    button.setAttribute("aria-pressed", String(dark));
+
+  }
+
+  applyTheme(document.body.classList.contains("dark"));
+
+  button.addEventListener("click", () => {
+
+    const dark = !document.body.classList.contains("dark");
+
+    applyTheme(dark);
+
+    try {
+
+      localStorage.setItem(
+        "bt-lay2-theme",
+        dark ? "dark" : "light"
+      );
+
+    } catch (error) {}
+
   });
 
-  /* DARK MODE */
-
-  (function () {
-
-    const button = document.getElementById("theme-toggle");
-    const icon = document.getElementById("theme-icon");
-
-    const moonSVG =
-      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-
-    const sunSVG =
-      '<circle cx="12" cy="12" r="5"/>' +
-      '<line x1="12" y1="1" x2="12" y2="3"/>' +
-      '<line x1="12" y1="21" x2="12" y2="23"/>' +
-      '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>' +
-      '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>' +
-      '<line x1="1" y1="12" x2="3" y2="12"/>' +
-      '<line x1="21" y1="12" x2="23" y2="12"/>' +
-      '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>' +
-      '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-
-    function applyTheme(dark) {
-
-      document.body.classList.toggle("dark", dark);
-      icon.innerHTML = dark ? sunSVG : moonSVG;
-      button.setAttribute("aria-pressed", String(dark));
-
-    }
-
-    applyTheme(document.body.classList.contains("dark"));
-
-    button.addEventListener("click", () => {
-
-      const dark = !document.body.classList.contains("dark");
-
-      applyTheme(dark);
-
-      try {
-
-        localStorage.setItem(
-          "bt-lay2-theme",
-          dark ? "dark" : "light"
-        );
-
-      } catch (error) {}
-
-    });
-
-  })();
+})();
 
 </script>
 
