@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --bg: #F7F5F0;
@@ -39,6 +41,7 @@
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
     background: var(--bg);
@@ -50,6 +53,7 @@
   }
 
   /* Architectural Margin Hairlines */
+
   .frame-guides {
     position: fixed;
     inset: 0;
@@ -63,6 +67,7 @@
   }
 
   /* Top Masthead */
+
   .masthead {
     position: relative;
     z-index: 10;
@@ -74,6 +79,7 @@
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
   }
+
   .mast-brand {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
@@ -85,12 +91,14 @@
     align-items: center;
     gap: 10px;
   }
+
   .mast-square {
     width: 12px;
     height: 12px;
     background: var(--accent);
     display: inline-block;
   }
+
   .mast-meta {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
@@ -99,9 +107,13 @@
     align-items: center;
     gap: 18px;
   }
-  @media (max-width: 640px) { .mast-meta span.hide-sm { display: none; } }
+
+  @media (max-width: 640px) {
+    .mast-meta span.hide-sm { display: none; }
+  }
 
   /* Floating Bottom Glass Dock Navigation */
+
   .dock {
     position: fixed;
     bottom: 22px;
@@ -119,6 +131,7 @@
     border: 1px solid var(--line-strong);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   }
+
   .dock a {
     font-size: 13px;
     font-weight: 600;
@@ -129,9 +142,24 @@
     transition: background 0.2s, color 0.2s;
     white-space: nowrap;
   }
-  .dock a:hover { color: var(--ink); background: var(--surface-alt); }
-  .dock a.active { background: var(--ink); color: var(--bg); }
-  .dock-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+
+  .dock a:hover {
+    color: var(--ink);
+    background: var(--surface-alt);
+  }
+
+  .dock a.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .dock-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--line);
+    margin: 0 2px;
+  }
+
   .dock-theme {
     width: 34px;
     height: 34px;
@@ -145,13 +173,18 @@
     cursor: pointer;
     transition: background 0.2s;
   }
-  .dock-theme:hover { background: var(--surface-alt); }
+
+  .dock-theme:hover {
+    background: var(--surface-alt);
+  }
+
   @media (max-width: 540px) {
     .dock { padding: 6px 8px; gap: 2px; }
     .dock a { padding: 7px 11px; font-size: 12px; }
   }
 
   /* Container */
+
   .container {
     position: relative;
     z-index: 5;
@@ -159,30 +192,52 @@
     margin: 0 auto;
     padding: 0 32px;
   }
-  @media (max-width: 640px) { .container, .masthead { padding-left: 20px; padding-right: 20px; } }
+
+  @media (max-width: 640px) {
+    .container, .masthead {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
 
   /* Staggered Reveal Motion */
+
   .anim {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .anim.in { opacity: 1; transform: translateY(0); }
+
+  .anim.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
   /* Asymmetric Editorial Split Hero */
+
   .hero-split {
     display: grid;
     grid-template-columns: 1.35fr 0.65fr;
     border-bottom: 1px solid var(--line);
   }
-  @media (max-width: 880px) { .hero-split { grid-template-columns: 1fr; } }
+
+  @media (max-width: 880px) {
+    .hero-split { grid-template-columns: 1fr; }
+  }
 
   .hero-left {
     padding: 64px 44px 64px 0;
     border-right: 1px solid var(--line);
   }
+
   @media (max-width: 880px) {
-    .hero-left { padding: 44px 0 36px; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-left {
+      padding: 44px 0 36px;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
   }
 
   .mono-kicker {
@@ -197,6 +252,7 @@
     align-items: center;
     gap: 10px;
   }
+
   .mono-kicker::before {
     content: "";
     width: 24px;
@@ -212,7 +268,10 @@
     letter-spacing: -0.035em;
     margin: 0 0 24px;
   }
-  .hero-h1 span { color: var(--accent); }
+
+  .hero-h1 span {
+    color: var(--accent);
+  }
 
   .hero-copy {
     font-size: 18px;
@@ -222,7 +281,12 @@
     margin: 0 0 32px;
   }
 
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
   .btn-solid {
     display: inline-flex;
     align-items: center;
@@ -236,7 +300,12 @@
     border-radius: 6px;
     transition: transform 0.2s, background 0.2s;
   }
-  .btn-solid:hover { background: var(--accent); color: #FFF; transform: translateY(-2px); }
+
+  .btn-solid:hover {
+    background: var(--accent);
+    color: #FFF;
+    transform: translateY(-2px);
+  }
 
   .btn-ghost {
     display: inline-flex;
@@ -252,16 +321,24 @@
     border-radius: 6px;
     transition: transform 0.2s, background 0.2s;
   }
-  .btn-ghost:hover { background: var(--surface-alt); transform: translateY(-2px); }
+
+  .btn-ghost:hover {
+    background: var(--surface-alt);
+    transform: translateY(-2px);
+  }
 
   /* Right Hero Portrait Frame */
+
   .hero-right {
     padding: 48px 0 48px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  @media (max-width: 880px) { .hero-right { padding: 36px 0; } }
+
+  @media (max-width: 880px) {
+    .hero-right { padding: 36px 0; }
+  }
 
   .portrait-frame {
     position: relative;
@@ -271,10 +348,12 @@
     box-shadow: 8px 8px 0px var(--line);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
+
   .portrait-frame:hover {
     transform: translate(-3px, -3px);
     box-shadow: 12px 12px 0px var(--accent);
   }
+
   .portrait-box {
     width: 100%;
     aspect-ratio: 4 / 4.5;
@@ -288,7 +367,15 @@
     color: var(--ink-muted);
     padding: 16px;
   }
-  .portrait-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+
+  .portrait-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+  }
+
   .portrait-caption {
     margin-top: 12px;
     padding-top: 10px;
@@ -301,8 +388,16 @@
   }
 
   /* Section Header Bar */
-  .sec-block { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  .sec-block:last-of-type { border-bottom: none; }
+
+  .sec-block {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sec-block:last-of-type {
+    border-bottom: none;
+  }
+
   .sec-bar {
     display: flex;
     align-items: flex-end;
@@ -311,6 +406,7 @@
     margin-bottom: 40px;
     flex-wrap: wrap;
   }
+
   .sec-h2 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(28px, 4vw, 40px);
@@ -318,24 +414,43 @@
     letter-spacing: -0.025em;
     margin: 6px 0 0;
   }
-  .sec-desc { font-size: 15.5px; color: var(--ink-muted); max-width: 440px; margin: 0; line-height: 1.55; }
+
+  .sec-desc {
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    max-width: 440px;
+    margin: 0;
+    line-height: 1.55;
+  }
 
   /* Staggered Architectural Project Grid */
+
   .work-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 32px;
     align-items: start;
   }
-  @media (max-width: 820px) { .work-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 820px) {
+    .work-grid { grid-template-columns: 1fr; }
+  }
 
   .work-item {
     background: var(--surface);
     border: 1px solid var(--line);
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    transition: border-color 0.25s,
+                transform 0.25s,
+                box-shadow 0.25s;
   }
-  .work-item:nth-child(even) { margin-top: 36px; }
-  @media (max-width: 820px) { .work-item:nth-child(even) { margin-top: 0; } }
+
+  .work-item:nth-child(even) {
+    margin-top: 36px;
+  }
+
+  @media (max-width: 820px) {
+    .work-item:nth-child(even) { margin-top: 0; }
+  }
 
   .work-item:hover {
     border-color: var(--line-strong);
@@ -354,6 +469,7 @@
     color: var(--ink-muted);
     background: var(--surface-alt);
   }
+
   .work-visual {
     position: relative;
     width: 100%;
@@ -368,9 +484,27 @@
     text-align: center;
     padding: 16px;
   }
-  .work-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-  .work-item:hover .work-visual img { transform: scale(1.03); }
-  .work-visual iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .work-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .work-item:hover .work-visual img {
+    transform: scale(1.03);
+  }
+
+  .work-visual iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
   .credit-tag {
     position: absolute;
     bottom: 8px;
@@ -382,7 +516,10 @@
     padding: 3px 8px;
   }
 
-  .work-body { padding: 24px; }
+  .work-body {
+    padding: 24px;
+  }
+
   .work-title {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 22px;
@@ -390,7 +527,14 @@
     margin: 0 0 10px;
     letter-spacing: -0.015em;
   }
-  .work-text { font-size: 14.5px; line-height: 1.62; color: var(--ink-soft); margin: 0 0 18px; }
+
+  .work-text {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
+  }
+
   .work-cta {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12.5px;
@@ -401,9 +545,13 @@
     align-items: center;
     gap: 6px;
   }
-  .work-cta:hover { text-decoration: underline; }
+
+  .work-cta:hover {
+    text-decoration: underline;
+  }
 
   /* Contact Strip */
+
   .contact-band {
     background: var(--surface);
     border: 1px solid var(--line-strong);
@@ -415,13 +563,23 @@
     flex-wrap: wrap;
     box-shadow: 8px 8px 0px var(--line);
   }
-  @media (max-width: 640px) { .contact-band { padding: 26px 22px; } }
+
+  @media (max-width: 640px) {
+    .contact-band { padding: 26px 22px; }
+  }
+
   .contact-band h3 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 26px;
     margin: 0 0 6px;
   }
-  .contact-band p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  .contact-band p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+
   .email-btn {
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
@@ -434,11 +592,21 @@
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
   }
-  .email-btn:hover { background: var(--accent); color: #FFF; }
+
+  .email-btn:hover {
+    background: var(--accent);
+    color: #FFF;
+  }
 </style>
 </head>
+
 <body>
-<script>if(localStorage.getItem("bt-lay2-theme")==="dark")document.body.classList.add("dark");</script>
+
+<script>
+  if(localStorage.getItem("bt-lay2-theme")==="dark")
+    document.body.classList.add("dark");
+</script>
+
 <div class="frame-guides"></div>
 
 <header class="masthead">
@@ -446,6 +614,7 @@
     <span class="mast-square"></span>
     <span>BENJAMIN THACH</span>
   </a>
+
   <div class="mast-meta">
     <span class="hide-sm">UBC OKANAGAN &middot; B.A.SC.</span>
     <span>PORTFOLIO // 2026</span>
@@ -453,139 +622,329 @@
 </header>
 
 <main class="container">
+
   <!-- SPLIT HERO -->
+
   <section class="hero-split">
+
     <div class="hero-left anim">
-      <div class="mono-kicker">Aspiring Civil Engineer at UBC</div>
-      <h1 class="hero-h1">Hi, I&rsquo;m <span>Ben.</span></h1>
+
+      <div class="mono-kicker">
+        Aspiring Civil Engineer at UBC
+      </div>
+
+      <h1 class="hero-h1">
+        Hi, I&rsquo;m <span>Ben.</span>
+      </h1>
+
       <p class="hero-copy">
         Driven by a curiosity about how structures are built and made to stand and withstand the test of time. Currently interested in bridge engineering, structural design, and sustainable infrastructure. Welcome to my engineering portfolio.
       </p>
+
       <div class="hero-actions">
-        <a class="btn-solid" href="#featured-projects">Explore Projects &darr;</a>
-        <a class="btn-ghost" href="about.html">Read My Story &rarr;</a>
+        <a class="btn-solid" href="#featured-projects">
+          Explore Projects &darr;
+        </a>
+
+        <a class="btn-ghost" href="about.html">
+          Read My Story &rarr;
+        </a>
       </div>
+
     </div>
 
     <div class="hero-right anim">
+
       <div class="portrait-frame">
+
         <div class="portrait-box">
-          <img src="./photos/headshot.jpg" alt="Benjamin Thach" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">[ ADD HEADSHOT: ./photos/headshot.jpg ]</span>
+
+          <img
+            src="./photos/headshot.jpg"
+            alt="Benjamin Thach"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          >
+
+          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            [ ADD HEADSHOT: ./photos/headshot.jpg ]
+          </span>
+
         </div>
+
         <div class="portrait-caption">
           <span>FIG 00 &middot; B. THACH</span>
           <span>SURREY / KELOWNA, BC</span>
         </div>
+
       </div>
+
     </div>
+
   </section>
 
-  <!-- FEATURED PROJECTS (STAGGERED GRID) -->
+  <!-- FEATURED PROJECTS -->
+
   <section id="featured-projects" class="sec-block">
+
     <div class="sec-bar anim">
+
       <div>
         <div class="mono-kicker">Selected Work</div>
         <h2 class="sec-h2">Featured Projects</h2>
       </div>
-      <p class="sec-desc">Exploring engineering through research, structural design, and hands-on prototyping.</p>
+
+      <p class="sec-desc">
+        Exploring engineering through research, structural design, and hands-on prototyping.
+      </p>
+
     </div>
 
     <div class="work-grid">
+
       <!-- 01: Modular Electric Bus System -->
+
       <article class="work-item anim">
+
         <div class="work-head">
           <span>01 // APSC 169</span>
           <span>SUSTAINABLE ENGINEERING DESIGN</span>
         </div>
+
         <div class="work-visual">
-          <!-- REPLACE: Swap YOUR_PITCH_VIDEO_ID with Benjamin's Modular Electric Bus video ID -->
-          <iframe src="https://www.youtube.com/embed/YOUR_PITCH_VIDEO_ID" title="Modular Electric Bus System" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+
+          <iframe
+            src="https://www.youtube.com/embed/R1tmtcV1TmQ"
+            title="Modular Electric Bus System"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+
         </div>
+
         <div class="work-body">
-          <h3 class="work-title">Modular Electric Bus System</h3>
-          <p class="work-text">Changing public transit so you never have to wait for a bus again—pairing a 12&nbsp;m main electric bus with an 8&nbsp;m detachable passenger carriage.</p>
-          <a class="work-cta" href="project.html">OPEN DESIGN CASE STUDY &rarr;</a>
+
+          <h3 class="work-title">
+            Modular Electric Bus System
+          </h3>
+
+          <p class="work-text">
+            Changing public transit so you never have to wait for a bus again—pairing a 12&nbsp;m main electric bus with an 8&nbsp;m detachable passenger carriage.
+          </p>
+
+          <a class="work-cta" href="project.html">
+            OPEN DESIGN CASE STUDY &rarr;
+          </a>
+
+          <br><br>
+
+          <a
+            class="work-cta"
+            href="https://www.youtube.com/watch?v=R1tmtcV1TmQ"
+            target="_blank"
+            rel="noopener noreferrer">
+            WATCH ON YOUTUBE &rarr;
+          </a>
+
         </div>
+
       </article>
 
       <!-- 02: Concrete Cable-Stayed Bridge -->
+
       <article class="work-item anim">
+
         <div class="work-head">
           <span>02 // GRADE 12 CAPSTONE</span>
           <span>STRUCTURAL ENGINEERING</span>
         </div>
+
         <div class="work-visual">
-          <img src="./photos/bridge-capstone.jpg" alt="Concrete Cable-Stayed Bridge Capstone" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">[ ./photos/bridge-capstone.jpg ]</span>
+
+          <img
+            src="./photos/bridge-capstone.jpg"
+            alt="Concrete Cable-Stayed Bridge Capstone"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          >
+
+          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            [ ./photos/bridge-capstone.jpg ]
+          </span>
+
         </div>
+
         <div class="work-body">
-          <h3 class="work-title">Concrete Cable-Stayed Bridge</h3>
-          <p class="work-text">Designed, calculated, and load-tested a scale cable-stayed bridge transferring tension forces into concrete towers under 30&nbsp;lbs of deck load.</p>
-          <a class="work-cta" href="about.html#why-engineering">READ CAPSTONE STORY &rarr;</a>
+
+          <h3 class="work-title">
+            Concrete Cable-Stayed Bridge
+          </h3>
+
+          <p class="work-text">
+            Designed, calculated, and load-tested a scale cable-stayed bridge transferring tension forces into concrete towers under 30&nbsp;lbs of deck load.
+          </p>
+
+          <a class="work-cta" href="about.html#why-engineering">
+            READ CAPSTONE STORY &rarr;
+          </a>
+
         </div>
+
       </article>
 
       <!-- 03: Autonomous Emergency Braking -->
+
       <article class="work-item anim">
+
         <div class="work-head">
           <span>03 // APSC 176</span>
           <span>ENGINEERING RESEARCH</span>
         </div>
+
         <div class="work-visual">
-          <img src="./photos/aeb-car.jpg" alt="Autonomous Emergency Braking" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">[ ./photos/aeb-car.jpg ]</span>
-          <span class="credit-tag">Credit: WaterlooEDC</span>
+
+          <img
+            src="./photos/aeb-car.jpg"
+            alt="Autonomous Emergency Braking"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          >
+
+          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">
+            [ ./photos/aeb-car.jpg ]
+          </span>
+
+          <span class="credit-tag">
+            Credit: WaterlooEDC
+          </span>
+
         </div>
+
         <div class="work-body">
-          <h3 class="work-title">Autonomous Emergency Braking</h3>
-          <p class="work-text">Research investigation into sensor reliability, adverse-weather braking performance, and safety standards in autonomous collision avoidance.</p>
+
+          <h3 class="work-title">
+            Autonomous Emergency Braking
+          </h3>
+
+          <p class="work-text">
+            Research investigation into sensor reliability, adverse-weather braking performance, and safety standards in autonomous collision avoidance.
+          </p>
+
         </div>
+
       </article>
 
       <!-- 04: Autonomous Firefighting -->
+
       <article class="work-item anim">
+
         <div class="work-head">
           <span>04 // SPECULATIVE DESIGN</span>
           <span>SYSTEMS CONCEPT</span>
         </div>
+
         <div class="work-visual">
-          <img src="./photos/autonomous-firefighting.png" alt="Autonomous Firefighting Slides" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span style="display:none;font-family:'JetBrains Mono',monospace;font-size:12px;">[ ./photos/autonomous-firefighting.png ]</span>
+
+          <iframe
+            src="./design-project-slides.pdf#toolbar=0&navpanes=0&view=FitH"
+            title="Autonomous Firefighting Presentation"
+            loading="lazy">
+          </iframe>
+
         </div>
+
         <div class="work-body">
-          <h3 class="work-title">Autonomous Firefighting</h3>
-          <p class="work-text">Speculative engineering design exploring autonomous rapid detection and suppression systems for wildfire protection.</p>
+
+          <h3 class="work-title">
+            Autonomous Firefighting
+          </h3>
+
+          <p class="work-text">
+            Speculative engineering design exploring autonomous rapid detection and suppression systems for wildfire protection.
+          </p>
+
+          <a
+            class="work-cta"
+            href="./design-project-slides.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+            VIEW FULL PRESENTATION &rarr;
+          </a>
+
         </div>
+
       </article>
+
     </div>
+
   </section>
 
   <!-- CONTACT -->
+
   <section class="sec-block anim">
+
     <div class="contact-band">
+
       <div>
         <h3>Let&rsquo;s get in touch</h3>
-        <p>Open to new opportunities, challenges, and conversations about engineering.</p>
+        <p>
+          Open to new opportunities, challenges, and conversations about engineering.
+        </p>
       </div>
-      <button class="email-btn" id="copy-email" type="button">thachbenjamin4@gmail.com &middot; Copy</button>
+
+      <button class="email-btn" id="copy-email" type="button">
+        thachbenjamin4@gmail.com &middot; Copy
+      </button>
+
     </div>
+
   </section>
+
 </main>
 
 <!-- Floating Bottom Dock Navigation -->
+
 <nav class="dock" aria-label="Primary navigation">
+
   <a class="active" href="index.html">Home</a>
+
   <a href="about.html">About</a>
+
   <a href="project.html">Project Page</a>
+
   <a href="project-reflection.html">Reflection</a>
+
   <span class="dock-sep"></span>
-  <button class="dock-theme" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
-    <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+
+  <button
+    class="dock-theme"
+    id="theme-toggle"
+    type="button"
+    aria-label="Toggle theme"
+    title="Toggle theme">
+
+    <svg
+      id="theme-icon"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+
+    </svg>
+
   </button>
+
 </nav>
 
 <script>
+
+  /* Scroll Reveal Animations */
+
   const obs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -594,37 +953,66 @@
       }
     });
   }, { threshold: 0.1 });
+
   document.querySelectorAll(".anim").forEach((el, idx) => {
     el.style.transitionDelay = (idx % 3) * 0.08 + "s";
     obs.observe(el);
   });
 
+  /* Copy Email */
+
   const copyBtn = document.getElementById("copy-email");
+
   if (copyBtn) {
     copyBtn.addEventListener("click", () => {
+
       navigator.clipboard.writeText("thachbenjamin4@gmail.com").then(() => {
+
         copyBtn.textContent = "Copied to clipboard ✓";
-        setTimeout(() => { copyBtn.textContent = "thachbenjamin4@gmail.com · Copy"; }, 2200);
+
+        setTimeout(() => {
+          copyBtn.textContent = "thachbenjamin4@gmail.com · Copy";
+        }, 2200);
+
       });
+
     });
   }
 
+  /* Dark Mode */
+
   (function () {
+
     const btn = document.getElementById("theme-toggle");
     const icon = document.getElementById("theme-icon");
+
     const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
     const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
     function applyTheme(dark) {
       document.body.classList.toggle("dark", dark);
       icon.innerHTML = dark ? sunSVG : moonSVG;
     }
+
     applyTheme(localStorage.getItem("bt-lay2-theme") === "dark");
+
     btn.addEventListener("click", () => {
+
       const next = !document.body.classList.contains("dark");
+
       applyTheme(next);
-      localStorage.setItem("bt-lay2-theme", next ? "dark" : "light");
+
+      localStorage.setItem(
+        "bt-lay2-theme",
+        next ? "dark" : "light"
+      );
+
     });
+
   })();
+
 </script>
+
 </body>
 </html>
