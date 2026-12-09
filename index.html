@@ -596,6 +596,33 @@
     background: var(--accent);
     color: #FFF;
   }
+
+  /* Autonomous Firefighting slide carousel */
+  .slide-carousel { background: var(--surface); border-bottom: 1px solid var(--line); min-width: 0; }
+  .slide-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-alt); touch-action: pan-y; isolation: isolate; }
+  .slide-page { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; }
+  .slide-page canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .slide-message { position: absolute; inset: 0; display: grid; place-content: center; padding: 48px; text-align: center; font: 12px 'JetBrains Mono', monospace; color: var(--ink-muted); }
+  .slide-message[hidden] { display: none; }
+  .slide-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 3px 12px rgba(0,0,0,.18); cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+  .slide-prev { left: 10px; }
+  .slide-next { right: 10px; }
+  .slide-arrow:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
+  .slide-arrow:disabled { opacity: .35; cursor: default; }
+  .slide-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; min-height: 42px; font: 10px 'JetBrains Mono', monospace; color: var(--ink-muted); }
+  #fire-count { white-space: nowrap; }
+  .slide-dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1px; flex: 1; }
+  .slide-dot { display: grid; place-items: center; width: 18px; height: 24px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+  .slide-dot::before { content: ''; width: 7px; height: 7px; border-radius: 99px; background: var(--line-strong); opacity: .25; transition: opacity .2s, background .2s, width .2s; }
+  .slide-dot[aria-current="true"]::before { width: 14px; opacity: 1; background: var(--accent); }
+  .slide-expand { display: grid; place-items: center; width: 24px; height: 24px; color: var(--ink-muted); }
+  .slide-expand:hover { color: var(--accent); }
+  .slide-carousel:focus-visible, .slide-carousel button:focus-visible, .slide-expand:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .slide-progress { height: 2px; background: var(--line); }
+  #fire-progress { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+  @media (max-width: 540px) { .slide-arrow { width: 34px; height: 34px; } .slide-toolbar { padding: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .slide-carousel * { transition: none !important; } }
+
 </style>
 </head>
 
@@ -849,14 +876,25 @@
           <span>SYSTEMS CONCEPT</span>
         </div>
 
-        <div class="work-visual">
-
-          <iframe
-            src="./design-project-slides.pdf#toolbar=0&navpanes=0&view=FitH"
-            title="Autonomous Firefighting Presentation"
-            loading="lazy">
-          </iframe>
-
+        <div class="slide-carousel" id="fire-slides" role="region" aria-label="Autonomous Firefighting slide carousel" tabindex="0">
+          <div class="slide-stage" id="fire-stage">
+            <div class="slide-message" id="fire-message" role="status">Loading presentation&hellip;</div>
+            <button class="slide-arrow slide-prev" id="fire-prev" type="button" aria-label="Previous slide" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="slide-arrow slide-next" id="fire-next" type="button" aria-label="Next slide" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="slide-toolbar">
+            <span id="fire-count" aria-live="polite">SLIDE &mdash; / &mdash;</span>
+            <div class="slide-dots" id="fire-dots" aria-label="Choose slide"></div>
+            <a class="slide-expand" href="./design-project-slides.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open full presentation" title="Open full presentation">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg>
+            </a>
+          </div>
+          <div class="slide-progress" aria-hidden="true"><div id="fire-progress"></div></div>
+          <noscript><a class="work-cta" href="./design-project-slides.pdf">OPEN PRESENTATION &rarr;</a></noscript>
         </div>
 
         <div class="work-body">
@@ -1091,6 +1129,113 @@
       window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
     });
   })();
+</script>
+
+
+<!-- Render the existing PDF as individual slides -->
+<script type="module">
+  const carousel = document.getElementById('fire-slides');
+  const stage = document.getElementById('fire-stage');
+  const message = document.getElementById('fire-message');
+  const prev = document.getElementById('fire-prev');
+  const next = document.getElementById('fire-next');
+  const count = document.getElementById('fire-count');
+  const dots = document.getElementById('fire-dots');
+  const progress = document.getElementById('fire-progress');
+  let pdf, current = 1, busy = false, shown = null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function controls() {
+    prev.disabled = busy || !pdf || current <= 1;
+    next.disabled = busy || !pdf || current >= pdf.numPages;
+    if (!pdf) return;
+    count.textContent = `SLIDE ${String(current).padStart(2,'0')} / ${String(pdf.numPages).padStart(2,'0')}`;
+    progress.style.width = `${current / pdf.numPages * 100}%`;
+    Array.from(dots.children).forEach((dot,i) => {
+      dot.disabled = busy;
+      dot.setAttribute('aria-current', String(i+1 === current));
+    });
+  }
+  async function showSlide(number) {
+    if (!pdf || busy || number < 1 || number > pdf.numPages || (shown && number === current)) return;
+    busy = true;
+    controls();
+    try {
+      const page = await pdf.getPage(number);
+      const base = page.getViewport({scale: 1});
+      const viewport = page.getViewport({scale: 1600 / Math.max(base.width, base.height)});
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `Autonomous Firefighting, slide ${number}`);
+      await page.render({canvasContext: canvas.getContext('2d'), viewport}).promise;
+      const panel = document.createElement('div');
+      panel.className = 'slide-page';
+      panel.appendChild(canvas);
+      const previous = shown;
+      const direction = number >= current ? 1 : -1;
+      stage.insertBefore(panel, prev);
+      message.hidden = true;
+      shown = panel;
+      current = number;
+      if (previous && !reduceMotion.matches && typeof panel.animate === 'function') {
+        previous.setAttribute('aria-hidden', 'true');
+        const options = {duration: 320, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both'};
+        const incoming = panel.animate([{transform:`translateX(${direction*100}%)`},{transform:'translateX(0)'}], options);
+        const outgoing = previous.animate([{transform:'translateX(0)'},{transform:`translateX(${-direction*100}%)`}], options);
+        await Promise.allSettled([incoming.finished, outgoing.finished]);
+        incoming.cancel();
+      }
+      if (previous) previous.remove();
+    } catch (error) {
+      console.error('Unable to render slide', error);
+      if (!shown) { message.hidden = false; message.textContent = 'Preview unavailable. Use VIEW FULL PRESENTATION below.'; }
+      else { count.textContent = 'Slide could not load'; }
+    } finally { busy = false; controls(); }
+  }
+  prev.addEventListener('click', () => showSlide(current-1));
+  next.addEventListener('click', () => showSlide(current+1));
+  carousel.addEventListener('keydown', event => {
+    if (!pdf || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault(); showSlide(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let touch = null;
+  stage.addEventListener('touchstart', event => {
+    if (event.target.closest('button') || event.touches.length !== 1) { touch = null; return; }
+    touch = {x:event.touches[0].clientX, y:event.touches[0].clientY};
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!touch || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX-touch.x, dy = event.changedTouches[0].clientY-touch.y;
+    touch = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.3) showSlide(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  stage.addEventListener('touchcancel', () => { touch = null; }, {passive:true});
+  async function init() {
+    try {
+      const library = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+      const pdfjs = await import(library+'build/pdf.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = library+'build/pdf.worker.mjs';
+      pdf = await pdfjs.getDocument({url:'./design-project-slides.pdf', cMapUrl:library+'cmaps/', cMapPacked:true, standardFontDataUrl:library+'standard_fonts/'}).promise;
+      for (let i=1; i<=pdf.numPages; i++) {
+        const dot = document.createElement('button');
+        dot.type='button'; dot.className='slide-dot'; dot.setAttribute('aria-label', `Go to slide ${i}`);
+        dot.addEventListener('click', () => showSlide(i)); dots.appendChild(dot);
+      }
+      await showSlide(1);
+    } catch(error) {
+      console.error('Presentation preview unavailable', error);
+      message.textContent = 'Preview unavailable. Use VIEW FULL PRESENTATION below.';
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const lazy = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { lazy.disconnect(); init(); }
+    }, {rootMargin:'400px'});
+    lazy.observe(carousel);
+  } else { init(); }
 </script>
 
 </body>
