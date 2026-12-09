@@ -392,11 +392,11 @@
         <div class="photo-pair">
           <figure class="draft-fig">
             <img src="./photos/hike-trail.jpg" alt="Mountain trail hike" onerror="this.style.display='none';">
-            <figcaption>FIG 03 &middot; Trail ascent in British Columbia</figcaption>
+            <figcaption>FIG 03 &middot; Trail leading to Joffre Lake</figcaption>
           </figure>
           <figure class="draft-fig">
             <img src="./photos/hike-lake.jpg" alt="Alpine glacier lake view" onerror="this.style.display='none';">
-            <figcaption>FIG 04 &middot; Alpine summit &amp; glacier lake view</figcaption>
+            <figcaption>FIG 04 &middot; The view at Joffre Lake</figcaption>
           </figure>
         </div>
       </section>
@@ -441,6 +441,7 @@
               <span class="chip">CAD</span>
               <span class="chip">GeoGebra</span>
               <span class="chip">Excel</span>
+              <span class="chip">GitHub</span>
               <span class="chip">Adobe Photoshop</span>
               <span class="chip">Technical Research</span>
             </div>
@@ -525,5 +526,77 @@
     });
   })();
 </script>
+<!-- Back to top button -->
+<script>
+  (function () {
+    const style = document.createElement("style");
+    style.textContent = `
+      .back-to-top {
+        position: fixed;
+        right: 24px;
+        bottom: 90px;
+        z-index: 59;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s, transform 0.2s;
+      }
+      .back-to-top[hidden] { display: none; }
+      .back-to-top:hover {
+        background: var(--accent);
+        color: var(--bg);
+        transform: translateY(-3px);
+      }
+      .back-to-top:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      @media (max-width: 640px) {
+        .back-to-top { right: 16px; bottom: 88px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .back-to-top { transition: none; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "back-to-top";
+    button.setAttribute("aria-label", "Back to top");
+    button.title = "Back to top";
+    button.hidden = true;
+    button.innerHTML = `
+      <svg width="22" height="22" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    `;
+    document.body.appendChild(button);
+
+    function updateButton() {
+      button.hidden = window.scrollY <= 300;
+    }
+
+    window.addEventListener("scroll", updateButton, { passive: true });
+    window.addEventListener("pageshow", updateButton);
+    updateButton();
+
+    button.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+  })();
+</script>
+
 </body>
 </html>
